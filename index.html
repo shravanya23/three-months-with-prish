@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff6f8">
+  <title>Three months with Prishhhh 💌</title>
+  <style>
+    :root { color-scheme: light; --ink: #593c4a; --rose: #e77e9c; --paper: #fffdfd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 28px 16px; color: var(--ink); background: radial-gradient(circle at 12% 18%, #ffe1e9 0 2px, transparent 3px), radial-gradient(circle at 84% 78%, #f6d2e0 0 2px, transparent 3px), #fff6f8; font-family: ui-rounded, "Trebuchet MS", system-ui, sans-serif; }
+    .page { width: min(100%, 620px); }
+    .card { position: relative; overflow: hidden; padding: clamp(26px, 7vw, 52px); border: 1px solid #f6dbe3; border-radius: 30px; background: var(--paper); box-shadow: 0 18px 55px #a95a7020; text-align: center; }
+    .card::before, .card::after { content: "♡"; position: absolute; color: #f2c3d1; font-size: 56px; }
+    .card::before { top: 8px; left: 18px; transform: rotate(-18deg); }
+    .card::after { right: 18px; bottom: 8px; transform: rotate(14deg); }
+    .eyebrow { color: #bd7188; font-size: .78rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 12px 0; color: #a64e6b; font-family: Georgia, serif; font-size: clamp(2.2rem, 9vw, 4rem); line-height: 1.05; }
+    .subtitle { margin: 0 auto 24px; max-width: 400px; line-height: 1.65; }
+    .seal { display: grid; place-items: center; width: 82px; height: 82px; margin: 24px auto; border-radius: 50%; background: #ffe8ee; font-size: 2rem; }
+    button { border: 0; border-radius: 999px; padding: 13px 21px; color: white; background: #d96f8d; font: inherit; font-weight: 750; cursor: pointer; box-shadow: 0 7px 18px #d96f8d40; transition: transform .18s, background .18s; }
+    button:hover { transform: translateY(-2px); background: #c85c7c; }
+    button:focus-visible { outline: 3px solid #734152; outline-offset: 3px; }
+    .letter { display: none; margin-top: 28px; animation: appear .5s ease both; }
+    .letter.show { display: block; }
+    .note { padding: 22px; border-radius: 20px; background: #fff4f6; line-height: 1.75; text-align: left; }
+    h2 { margin: 26px 0 14px; color: #a64e6b; font-family: Georgia, serif; font-size: 1.65rem; }
+    .reasons { display: grid; gap: 10px; text-align: left; }
+    .reason { padding: 12px 15px; border: 1px solid #f7e1e7; border-radius: 14px; background: #fffafa; }
+    .memory { margin-top: 12px; color: #805968; font-size: .95rem; line-height: 1.6; }
+    .quiz { margin-top: 25px; padding: 20px; border-radius: 20px; background: #fff4f6; }
+    .quiz p { margin: 0 0 14px; font-weight: 750; }
+    .answers { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .answers button { padding: 10px 14px; color: #a64e6b; background: white; border: 1px solid #f1cbd6; box-shadow: none; }
+    #answer { min-height: 1.5em; margin: 12px 0 0; color: #a64e6b; font-weight: 750; }
+    .footer { margin-top: 25px; color: #a97b8a; font-size: .82rem; }
+    @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-labelledby="title">
+      <div class="eyebrow">A tiny something, just for you</div>
+      <h1 id="title">Three months<br>with Prishhhh</h1>
+      <p class="subtitle">Three little months of us — and so many reasons to smile about it.</p>
+      <div class="seal" aria-hidden="true">💌</div>
+      <button id="open" type="button" aria-expanded="false" aria-controls="letter">Open your little surprise</button>
+      <div class="letter" id="letter">
+        <div class="note">
+          <strong>Dear Prishhhh,</strong><br><br>
+          Happy three months, cutie! I’m so happy I get to have you in my life. Thank you for the laughs, the little conversations, and all the moments that feel extra special just because they’re with you. Here’s to many more memories together. 💗<br><br>
+          <strong>So much love,<br>Your favorite person ♡</strong>
+        </div>
+        <h2>Three things I adore about you</h2>
+        <div class="reasons">
+          <div class="reason">♡ Your smile can make an ordinary day better.</div>
+          <div class="reason">♡ You make even the little moments feel special.</div>
+          <div class="reason">♡ You’re my favorite person to laugh and talk with.</div>
+        </div>
+        <p class="memory">My favorite memories are all the little moments with you — and I can’t wait to make a whole lot more. ✨</p>
+        <div class="quiz">
+          <p>Quick question: what’s my favorite thing about us?</p>
+          <div class="answers">
+            <button type="button" data-correct="false">Our laughs</button>
+            <button type="button" data-correct="false">Our little talks</button>
+            <button type="button" data-correct="true">All of it 💞</button>
+          </div>
+          <p id="answer" aria-live="polite"></p>
+        </div>
+        <p class="footer">Made with a whole lot of love, for our 3 months ♡</p>
+      </div>
+    </section>
+  </main>
+  <script>
+    const openButton = document.querySelector('#open');
+    const letter = document.querySelector('#letter');
+    openButton.addEventListener('click', () => {
+      letter.classList.add('show');
+      openButton.setAttribute('aria-expanded', 'true');
+      openButton.textContent = 'A little love note for you ♡';
+      letter.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    document.querySelectorAll('.answers button').forEach((button) => {
+      button.addEventListener('click', () => {
+        document.querySelector('#answer').textContent = button.dataset.correct === 'true'
+          ? 'Correct! You’re my favorite part of everything 💗'
+          : 'Good answer… but there’s one even better 😉';
+      });
+    });
+  </script>
+</body>
+</html>
