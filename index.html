@@ -3,60 +3,82 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff6f8">
+  <meta name="theme-color" content="#fff0f5">
   <title>Three months with Prishhhh 💌</title>
   <style>
-    :root { color-scheme: light; --ink: #593c4a; --rose: #e77e9c; --paper: #fffdfd; }
+    :root { color-scheme: light; --ink: #593747; --rose: #d76589; --paper: #fffdfd; }
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 28px 16px; color: var(--ink); background: radial-gradient(circle at 12% 18%, #ffe1e9 0 2px, transparent 3px), radial-gradient(circle at 84% 78%, #f6d2e0 0 2px, transparent 3px), #fff6f8; font-family: ui-rounded, "Trebuchet MS", system-ui, sans-serif; }
-    .page { width: min(100%, 620px); }
-    .card { position: relative; overflow: hidden; padding: clamp(26px, 7vw, 52px); border: 1px solid #f6dbe3; border-radius: 30px; background: var(--paper); box-shadow: 0 18px 55px #a95a7020; text-align: center; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 34px 16px; color: var(--ink); background: radial-gradient(ellipse at 12% 12%, #ffd5e4 0, transparent 34%), radial-gradient(ellipse at 88% 84%, #eadbff 0, transparent 38%), linear-gradient(145deg, #fff0f5, #fff7fb 52%, #f8efff); font-family: ui-rounded, "Trebuchet MS", system-ui, sans-serif; }
+    .floating-hearts { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+    .floating-hearts span { position: absolute; bottom: -40px; color: #e584a233; font-size: 24px; animation: float-up 12s linear infinite; }
+    .floating-hearts span:nth-child(1) { left: 8%; animation-delay: 1s; }
+    .floating-hearts span:nth-child(2) { left: 23%; font-size: 17px; animation-delay: 6s; animation-duration: 15s; }
+    .floating-hearts span:nth-child(3) { left: 76%; animation-delay: 3s; animation-duration: 14s; }
+    .floating-hearts span:nth-child(4) { left: 91%; font-size: 18px; animation-delay: 8s; }
+    .page { width: min(100%, 660px); position: relative; }
+    .card { position: relative; overflow: hidden; padding: clamp(26px, 7vw, 52px); border: 1px solid #f3d0dd; border-radius: 32px; background: #fffdfdf2; box-shadow: 0 22px 65px #a95a7026; text-align: center; backdrop-filter: blur(8px); }
     .card::before, .card::after { content: "♡"; position: absolute; color: #f2c3d1; font-size: 56px; }
     .card::before { top: 8px; left: 18px; transform: rotate(-18deg); }
     .card::after { right: 18px; bottom: 8px; transform: rotate(14deg); }
     .eyebrow { color: #bd7188; font-size: .78rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
     h1 { margin: 12px 0; color: #a64e6b; font-family: Georgia, serif; font-size: clamp(2.2rem, 9vw, 4rem); line-height: 1.05; }
-    .subtitle { margin: 0 auto 24px; max-width: 400px; line-height: 1.65; }
-    .seal { display: grid; place-items: center; width: 82px; height: 82px; margin: 24px auto; border-radius: 50%; background: #ffe8ee; font-size: 2rem; }
+    .subtitle { margin: 0 auto 24px; max-width: 430px; line-height: 1.7; }
+    .seal { display: grid; place-items: center; width: 82px; height: 82px; margin: 24px auto; border-radius: 50%; background: #ffe5ed; font-size: 2rem; box-shadow: 0 8px 24px #e584a226; }
     button { border: 0; border-radius: 999px; padding: 13px 21px; color: white; background: #d96f8d; font: inherit; font-weight: 750; cursor: pointer; box-shadow: 0 7px 18px #d96f8d40; transition: transform .18s, background .18s; }
     button:hover { transform: translateY(-2px); background: #c85c7c; }
     button:focus-visible { outline: 3px solid #734152; outline-offset: 3px; }
     .letter { display: none; margin-top: 28px; animation: appear .5s ease both; }
     .letter.show { display: block; }
-    .note { padding: 22px; border-radius: 20px; background: #fff4f6; line-height: 1.75; text-align: left; }
-    h2 { margin: 26px 0 14px; color: #a64e6b; font-family: Georgia, serif; font-size: 1.65rem; }
+    .hug { margin: 26px auto 20px; padding: 23px 15px; border: 1px solid #f7dce5; border-radius: 24px; background: linear-gradient(135deg, #fff0f5, #f8f0ff); font-size: clamp(3.2rem, 15vw, 5.2rem); line-height: 1.2; }
+    .hug-caption { margin: -8px 0 24px; color: #a64e6b; font-family: Georgia, serif; font-size: 1.15rem; }
+    .note { padding: 23px; border: 1px solid #f6e1e8; border-radius: 20px; background: linear-gradient(135deg, #fff2f6, #fff9fc); line-height: 1.8; text-align: left; }
+    h2 { margin: 28px 0 14px; color: #a64e6b; font-family: Georgia, serif; font-size: 1.65rem; }
     .reasons { display: grid; gap: 10px; text-align: left; }
-    .reason { padding: 12px 15px; border: 1px solid #f7e1e7; border-radius: 14px; background: #fffafa; }
-    .memory { margin-top: 12px; color: #805968; font-size: .95rem; line-height: 1.6; }
+    .reason { padding: 13px 15px; border: 1px solid #f7e1e7; border-radius: 14px; background: #fffafa; }
+    .flirty { display: grid; gap: 9px; margin-top: 24px; padding: 20px; border-radius: 20px; background: linear-gradient(135deg, #ffe9f0, #f7eaff); color: #88465d; font-weight: 700; }
+    .flirty p { margin: 0; }
+    .memory { margin-top: 18px; color: #805968; font-size: .98rem; line-height: 1.7; }
     .quiz { margin-top: 25px; padding: 20px; border-radius: 20px; background: #fff4f6; }
     .quiz p { margin: 0 0 14px; font-weight: 750; }
     .answers { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
     .answers button { padding: 10px 14px; color: #a64e6b; background: white; border: 1px solid #f1cbd6; box-shadow: none; }
     #answer { min-height: 1.5em; margin: 12px 0 0; color: #a64e6b; font-weight: 750; }
-    .footer { margin-top: 25px; color: #a97b8a; font-size: .82rem; }
+    .final-love { margin-top: 26px; padding: 25px 16px; border-radius: 24px; color: white; background: linear-gradient(135deg, #d96f8d, #b978b0); box-shadow: 0 12px 30px #bd6c9133; }
+    .final-love .kisses { margin: 0 0 12px; font-size: 1.8rem; letter-spacing: .15em; }
+    .final-love p { margin: 0; font-family: Georgia, serif; font-size: clamp(1.35rem, 5vw, 1.9rem); font-weight: 700; line-height: 1.45; }
+    .footer { margin-top: 20px; color: #a97b8a; font-size: .82rem; }
     @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes float-up { from { transform: translateY(0) rotate(0deg); opacity: 0; } 15% { opacity: 1; } to { transform: translateY(-110vh) rotate(22deg); opacity: 0; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
   </style>
 </head>
 <body>
+  <div class="floating-hearts" aria-hidden="true"><span>♡</span><span>♥</span><span>♡</span><span>♥</span></div>
   <main class="page">
     <section class="card" aria-labelledby="title">
       <div class="eyebrow">A tiny something, just for you</div>
       <h1 id="title">Three months<br>with Prishhhh</h1>
-      <p class="subtitle">Three little months of us — and so many reasons to smile about it.</p>
+      <p class="subtitle">Three little months of us — and somehow you still give me butterflies like it’s day one. 💕</p>
       <div class="seal" aria-hidden="true">💌</div>
       <button id="open" type="button" aria-expanded="false" aria-controls="letter">Open your little surprise</button>
       <div class="letter" id="letter">
+        <div class="hug" role="img" aria-label="A warm hug for you">🫂💗</div>
+        <p class="hug-caption">Imagine this is me giving you the biggest, coziest hug ever.</p>
         <div class="note">
           <strong>Dear Prishhhh,</strong><br><br>
-          Happy three months, cutie! I’m so happy I get to have you in my life. Thank you for the laughs, the little conversations, and all the moments that feel extra special just because they’re with you. Here’s to many more memories together. 💗<br><br>
-          <strong>So much love,<br>Your favorite person ♡</strong>
+          Happy three months, cutie! I still get a little smile whenever I see your name pop up. You make my days sweeter, my laughs louder, and my heart feel so very full. If I could, I’d steal one more hug from you right now (and probably not give it back). 🥰<br><br>
+          Thank you for being my favorite person to talk to, laugh with, and think about way too much. These three months have been so special, and I can’t wait for all our next little moments together. 💗
         </div>
-        <h2>Three things I adore about you</h2>
+        <h2>Three things I absolutely adore about you</h2>
         <div class="reasons">
-          <div class="reason">♡ Your smile can make an ordinary day better.</div>
-          <div class="reason">♡ You make even the little moments feel special.</div>
-          <div class="reason">♡ You’re my favorite person to laugh and talk with.</div>
+          <div class="reason">♡ Your smile — honestly, unfairly cute.</div>
+          <div class="reason">♡ The way you make even ordinary moments feel special.</div>
+          <div class="reason">♡ You’re my favorite person to laugh with, talk to, and miss.</div>
+        </div>
+        <div class="flirty" aria-label="A few flirty thoughts">
+          <p>♡ Are you always this cute, or is it just when I’m looking?</p>
+          <p>♡ You must be magic, because you make my heart do the silliest things.</p>
+          <p>♡ Just so you know, I’m totally keeping you. 😘</p>
         </div>
         <p class="memory">My favorite memories are all the little moments with you — and I can’t wait to make a whole lot more. ✨</p>
         <div class="quiz">
@@ -67,6 +89,10 @@
             <button type="button" data-correct="true">All of it 💞</button>
           </div>
           <p id="answer" aria-live="polite"></p>
+        </div>
+        <div class="final-love">
+          <p class="kisses" aria-label="Kisses">💋💋💋</p>
+          <p>i lovee youu myy bbabyy,<br>my lovee, myy everythinggg</p>
         </div>
         <p class="footer">Made with a whole lot of love, for our 3 months ♡</p>
       </div>
